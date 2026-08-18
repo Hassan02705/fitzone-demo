@@ -19,13 +19,13 @@
     --crimson-bright:#B5651D;
     --line: rgba(245,239,228,0.10);
   }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
+  *{box-sizing:border-box; margin:0; padding:0; max-width:100%;}
+  html{scroll-behavior:smooth; overflow-x:hidden; width:100%;}
   body{
     background:var(--black); color:var(--ivory);
     font-family:'Manrope', sans-serif; font-weight:400;
     line-height:1.6; -webkit-font-smoothing:antialiased;
-    overflow-x:hidden; position:relative; cursor:none;
+    overflow-x:hidden; width:100%; position:relative; cursor:none;
   }
   @media (max-width:900px), (hover:none){ body{ cursor:auto; } .cursor-dot, .cursor-ring{ display:none !important; } }
   body::before{
@@ -57,6 +57,7 @@
   header.scrolled{ background:rgba(10,10,10,0.72); backdrop-filter:blur(16px); border-bottom:1px solid var(--line); }
   nav{ display:flex; align-items:center; justify-content:space-between; padding:24px 44px; max-width:1280px; margin:0 auto; }
   .logo{ font-family:'Playfair Display',serif; font-size:21px; font-weight:900; letter-spacing:0.02em; text-transform:uppercase; }
+  @media (max-width:420px){ .logo{ font-size:16px; } .nav-cta{ padding:10px 18px; font-size:9.5px; } }
   .logo span{ color:var(--crimson-bright); }
   .nav-links{ display:flex; gap:40px; font-size:11px; text-transform:uppercase; letter-spacing:0.16em; font-weight:700; }
   .nav-links a{ opacity:0.65; transition:opacity 0.3s, color 0.3s; }
@@ -112,6 +113,7 @@
 
   /* PROGRAMS */
   .programs-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--line); border:1px solid var(--line); }
+  @media (max-width:900px){ .programs-grid{ grid-template-columns:1fr; } }
   @media (max-width:900px){ .programs-grid{ grid-template-columns:1fr; } }
   .program-card{ background:var(--black); padding:44px 34px; min-height:280px; display:flex; flex-direction:column; justify-content:flex-end; position:relative; overflow:hidden; transition:background 0.4s; }
   .program-card::before{ content:''; position:absolute; inset:0; background:linear-gradient(160deg, rgba(139,0,0,0.16), transparent 60%); opacity:0; transition:opacity 0.4s; }
